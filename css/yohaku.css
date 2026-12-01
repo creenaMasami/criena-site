@@ -140,6 +140,45 @@ body{
     opacity:1;
 }
 
+.art-link{
+    position:relative;
+    color:#585858;
+    text-decoration:none;
+    cursor:pointer;
+    animation: animation:none;
+}
+
+@keyframes glow{
+
+    0%,100%{
+        text-shadow:
+        0 0 2px rgba(220,200,140,0.08);
+    }
+
+    50%{
+        text-shadow:
+        0 0 5px rgba(220,200,140,0.25),
+        0 0 10px rgba(220,200,140,0.12);
+    }
+}
+
+.art-link::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:-18px;
+    transform:translateX(-50%);
+    width:70px;
+    height:40px;
+    background:radial-gradient(
+        ellipse,
+        rgba(255,255,255,0.9),
+        rgba(255,255,255,0.2),
+        transparent
+    );
+    filter:blur(12px);
+    pointer-events:none;
+}
 
 @media screen and (max-width:768px){
 
