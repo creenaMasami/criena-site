@@ -332,6 +332,19 @@ body {
     color:#555;
 }
 
+.secret-light{
+    position: relative;
+    transition: all 0.6s ease;
+}
+
+.secret-light:hover{
+    color: #FFFFFF;
+    text-shadow:
+        0 0 6px rgba(255,220,180,0.5),
+        0 0 12px rgba(255,220,180,0.35),
+        0 0 20px rgba(255,220,180,0.2);
+}
+
 /* スマホ向け */
 @media screen and (max-width: 768px) {
   /* メニューエリア */
