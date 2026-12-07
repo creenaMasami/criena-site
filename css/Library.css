@@ -1,0 +1,122 @@
+body{
+    margin:0;
+    padding:0;
+    background:#ffffff;
+    color:#555;
+    font-family:"Yu Mincho","Hiragino Mincho ProN",serif;
+}
+
+.home-wrapper{
+    position:fixed;
+    top:20px;
+    left:20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* 余白の呼吸 */
+}
+
+.home-link{
+    text-decoration:none;
+    color:#777;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.home-link:hover{
+    opacity:0.6;
+}
+
+.library-section{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.library-section h2{
+    font-size:1.4rem;
+    font-weight:300;
+    margin-bottom:50px;
+    letter-spacing:0.08em;
+}
+
+.bookshelf{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    overflow-x:auto;
+    padding:20px;
+}
+
+.book{
+    width:70px;
+    height:220px;
+
+    border:1px solid #d8d8d8;
+    border-radius:4px;
+
+    text-decoration:none;
+    background:#fff;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    transition:all .5s ease;
+
+    flex-shrink:0;
+
+    position:relative;
+}
+
+.book-title{
+    position:absolute;
+    top:35%;
+    left:50%;
+    transform:translate(-50%,-50%);
+
+    opacity:0;
+
+    color:#888;
+    font-size:12px;
+    line-height:1.6;
+    text-align:center;
+
+    transition:0.5s ease;
+    pointer-events:none;
+}
+
+.book:hover .book-title{
+    opacity:1;
+}
+
+.book:hover span{
+    opacity: 1;
+}
+
+.book:hover{
+    transform:translateY(-6px);
+    box-shadow:0 8px 15px rgba(0,0,0,.08);
+}
+
+.book-number{
+    opacity:1;
+    transition:0.5s ease;
+
+    color:#b8b8b8;
+    font-size:20px;
+    opacity:0.8;
+}
+
+.book:hover .book-number{
+    opacity:0;
+}
+
+.book-title{
+    opacity:0;
+    transition:0.5s ease;
+}
+
+.book:hover .book-title{
+    opacity:1;
+}
+
+
