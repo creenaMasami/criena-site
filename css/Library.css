@@ -119,4 +119,17 @@ body{
     opacity:1;
 }
 
+@media (max-width:768px){
 
+.book-number{
+    opacity:0;
+}
+
+.book-title{
+    opacity:1;
+    top:50%;
+    font-size:11px;
+    line-height:1.8;
+}
+
+}
