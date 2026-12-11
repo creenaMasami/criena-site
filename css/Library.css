@@ -119,6 +119,50 @@ body{
     opacity:1;
 }
 
+.secret-map{
+    position:relative;
+    max-width:700px;
+    height:220px;
+    margin:80px auto 20px;
+}
+
+.map-point{
+    position:absolute;
+    text-decoration:none;
+    font-size:24px;
+    transition:0.4s ease;
+}
+
+.map-point:hover{
+    transform:scale(1.2);
+}
+
+.cave{
+    left:25%;
+    top:120px;
+}
+
+.corridor{
+    left:65%;
+    top:60px;
+}
+
+.map-line{
+    position:absolute;
+
+    left:28%;
+    top:132px;
+
+    width:270px;
+    height:1px;
+
+    background:#d6d6d6;
+
+    transform:rotate(-12deg);
+
+    transform-origin:left center;
+}
+
 @media (max-width:768px){
 
 .book-number{
