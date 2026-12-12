@@ -163,6 +163,11 @@ body{
     transform-origin:left center;
 }
 
+.kukan{
+    left:45%;
+    top:180px;
+}
+
 @media (max-width:768px){
 
 .book-number{
