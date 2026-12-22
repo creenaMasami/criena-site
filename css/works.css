@@ -137,6 +137,209 @@ body{
     font-size:0.95rem;
 }
 
+/* 小さな戸棚 */
+
+.new-works-section {
+  max-width: 900px;
+  margin: 70px auto 110px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.new-works-title {
+  font-size: 24px;
+  font-weight: normal;
+  letter-spacing: 0.12em;
+  color: #555;
+}
+
+.new-works-lead {
+  margin: 18px 0 50px;
+  font-size: 14px;
+  line-height: 2;
+  color: #888;
+}
+
+.new-works-gallery {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.new-work-item {
+  margin: 0;
+  width: 280px;
+}
+
+.new-work-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.new-work-item figcaption {
+  margin-top: 22px;
+}
+
+.new-work-name {
+  display: block;
+  font-size: 16px;
+  letter-spacing: 0.15em;
+  color: #555;
+}
+
+.new-work-sub {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #888;
+}
+
+.new-work-item a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.new-work-item a:hover {
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+/* 小さな戸棚：画像サイズ固定 */
+
+.new-work-item {
+  width: 280px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.new-work-item a {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.new-work-item img.new-work-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* 小さな戸棚：画像と文字を縦に配置 */
+
+.new-works-gallery .new-work-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 280px;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.new-works-gallery .new-work-item a {
+  display: block;
+  width: 100%;
+}
+
+.new-works-gallery .new-work-item figcaption {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  text-align: center;
+}
+
+.new-works-gallery .new-work-name {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.new-works-gallery .new-work-sub {
+  display: block;
+  line-height: 1.9;
+}
+
+/* 小さな戸棚：拡大ボタン */
+
+.new-work-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.new-work-zoom .new-work-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.new-work-zoom:hover {
+  opacity: 0.88;
+  transition: opacity 0.3s ease;
+}
+
+.new-work-zoom:focus-visible {
+  outline: 2px solid #777;
+  outline-offset: 5px;
+}
+
+/* 白背景ライトボックス */
+
+.art-lightbox[hidden] {
+  display: none;
+}
+
+.art-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 24px 30px;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+.art-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 100px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.035);
+}
+
+.art-lightbox-close {
+  position: absolute;
+  top: 18px;
+  left: 25px;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.art-lightbox-close:hover {
+  color: #222;
+}
+
+.art-lightbox-close:focus-visible {
+  outline: 2px solid #777;
+  outline-offset: 5px;
+}
+
 /* スマホ最適化 */
 @media screen and (max-width: 768px) {
 
@@ -192,7 +395,7 @@ body{
     padding: 24px;
     border-radius: 8px;
     box-shadow: 0 0 8px rgba(0,0,0,0.05);
-}
+  }
 
   .works-book-item h3 {
     font-size: 24px;
@@ -210,4 +413,22 @@ body{
   .home-link {
     font-size: 14px;
   }
+
+  .new-works-section {
+    margin: 50px auto 80px;
+  }
+
+  .new-work-item {
+    width: 85%;
+    max-width: 280px;
+  }
+  .art-lightbox {
+    padding: 65px 15px 25px;
+  }
+
+  .art-lightbox-close {
+    top: 15px;
+   left: 18px;
+  }
 }
+
