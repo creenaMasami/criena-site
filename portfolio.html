@@ -39,8 +39,45 @@
   </a>
 </div>
 
+<!-- 小さな戸棚 -->
+<section class="new-works-section">
+
+  <h2 class="new-works-title">小さな戸棚</h2>
+
+  <p class="new-works-lead">
+    生まれたばかりの作品を、そっと置いています。<br>
+    ときどき、静かに入れ替わります。
+  </p>
+
+  <div class="new-works-gallery">
+
+  <figure class="new-work-item">
+
+    <button type="button" class="new-work-zoom"
+        aria-label="作品『繋』を拡大表示">
+    <img src="image/tsunagu.jpg"
+       alt="繋"
+       class="new-work-img">
+    </button>
+
+    <figcaption>
+      <span class="new-work-name">繋</span>
+      <span class="new-work-sub">
+        ふたつの空間<br>
+        層のあわい
+      </span>
+    </figcaption>
+
+  </figure>
+
+</div>
+
+</section>
+
 <!-- 作品集紹介セクション -->
 <div class="works-book-section">
+
+
 
 <h2 class="works-book-title">予兆の光</h2>
 
@@ -82,6 +119,77 @@
   </div>
 
 </div>
+<!-- 作品拡大ライトボックス -->
+<div id="art-lightbox"
+     class="art-lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="作品の拡大表示"
+     hidden>
+
+  <button type="button"
+          class="art-lightbox-close"
+          aria-label="閉じる">×</button>
+
+  <img id="art-lightbox-image"
+       src=""
+       alt="">
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const lightbox = document.getElementById("art-lightbox");
+  const lightboxImage = document.getElementById("art-lightbox-image");
+  const closeButton = document.querySelector(".art-lightbox-close");
+  const zoomButtons = document.querySelectorAll(".new-work-zoom");
+
+  let previousFocus = null;
+
+  function openLightbox(button) {
+    const image = button.querySelector("img");
+    if (!image) return;
+
+    previousFocus = button;
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    closeButton.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    lightboxImage.removeAttribute("src");
+    document.body.style.overflow = "";
+    if (previousFocus) previousFocus.focus();
+  }
+
+  zoomButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      openLightbox(button);
+    });
+  });
+
+  closeButton.addEventListener("click", closeLightbox);
+
+  lightbox.addEventListener("click", function (event) {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !lightbox.hidden) {
+      closeLightbox();
+    }
+
+    if (event.key === "Tab" && !lightbox.hidden) {
+      event.preventDefault();
+      closeButton.focus();
+    }
+  });
+});
+</script>
 
 </body>
 </html>
