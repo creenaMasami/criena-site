@@ -340,6 +340,29 @@ body{
   outline-offset: 5px;
 }
 
+/* 小さな戸棚：PCでは3作品を横並び */
+@media screen and (min-width: 769px) {
+
+  .new-works-section {
+    max-width: 1100px;
+  }
+
+  .new-works-gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 40px;
+  }
+
+  .new-works-gallery .new-work-item {
+    width: 280px;
+    max-width: none;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+}
+
 /* スマホ最適化 */
 @media screen and (max-width: 768px) {
 
