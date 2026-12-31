@@ -340,27 +340,43 @@ body{
   outline-offset: 5px;
 }
 
-/* 小さな戸棚：PCでは3作品を横並び */
+/* 小さな戸棚：PCでは2列×2段 */
 @media screen and (min-width: 769px) {
 
   .new-works-section {
-    max-width: 1100px;
+    max-width: 900px;
   }
 
   .new-works-gallery {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, 280px);
     justify-content: center;
-    flex-wrap: nowrap;
-    gap: 40px;
+    column-gap: 60px;
+    row-gap: 55px;
   }
 
   .new-works-gallery .new-work-item {
     width: 280px;
-    max-width: none;
+    max-width: 100%;
     margin: 0;
-    flex-shrink: 0;
+  }
+}
+
+/* 小さな戸棚：スマホでは1列 */
+@media screen and (max-width: 768px) {
+
+  .new-works-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 280px);
+    justify-content: center;
+    gap: 45px;
   }
 
+  .new-works-gallery .new-work-item {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
 }
 
 /* スマホ最適化 */
